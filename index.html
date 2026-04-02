@@ -1,0 +1,72 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmony Flow | Modern Music Player</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="logo">
+                <h1>🎧 Harmony Flow</h1>
+                <p>Interactive Music Player | TypeScript Micro Project</p>
+            </div>
+            <div class="stats" id="statsDisplay">🎵 Loading...</div>
+        </div>
+
+        <div class="filters-row">
+            <div class="filter-group">
+                <label>🎸 GENRE</label>
+                <select id="genreFilter"><option value="all">All Genres</option></select>
+            </div>
+            <div class="filter-group">
+                <label>🎤 ARTIST</label>
+                <select id="artistFilter"><option value="all">All Artists</option></select>
+            </div>
+            <div class="search-group">
+                <label>🔍 SEARCH</label>
+                <input type="text" id="searchInput" placeholder="Song, artist, or album...">
+            </div>
+            <button class="reset-btn" id="resetFilters">⟳ Reset</button>
+        </div>
+
+        <div class="dashboard">
+            <div class="playlist-section">
+                <div class="sort-header">
+                    <h3>📀 Playlist</h3>
+                    <div class="sort-buttons">
+                        <button class="sort-btn" data-sort="title">🎵 Title</button>
+                        <button class="sort-btn" data-sort="artist">🎤 Artist</button>
+                        <button class="sort-btn" data-sort="duration">⏱️ Duration</button>
+                        <button class="sort-btn" data-sort="playCount">🔥 Plays</button>
+                    </div>
+                </div>
+                <div id="playlistGrid" class="playlist-grid"></div>
+            </div>
+
+            <div class="now-playing-section">
+                <div class="np-card">
+                    <div class="np-cover" id="npCover">🎵</div>
+                    <div class="np-info">
+                        <h3 id="npTitle">—</h3>
+                        <p id="npArtist">Select a song</p>
+                        <p id="npAlbum"></p>
+                    </div>
+                    <div class="playback">
+                        <audio id="audioPlayer" controls></audio>
+                    </div>
+                    <div class="recent-list">
+                        <h4>🕘 Recently Played (Last 5)</h4>
+                        <div id="recentList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="dist/app.js"></script>
+</body>
+</html>
